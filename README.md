@@ -28,4 +28,4 @@ BITS Pilani Hyderabad, CS F407 Artificial Intelligence, Assignment II. Team memb
 
 Start in `src/` for the mapping implementation. Its dataset loader resizes images and masks to 800 × 600 before model preprocessing. Its renderer uses a terrain palette and writes the chosen footprint to `output.jpg` when a placement is found.
 
-The [evaluator](evaluator/README.md) keeps its native-resolution preprocessing, tab20 terrain plot and root-relative training paths. Run its documented commands from `evaluator/`. Its [example analysis](https://github.com/user-attachments/assets/e61a8067-b5d3-4037-baf0-57cbece2f4e0) shows the evaluation panels. Both versions use Python, PyTorch, OpenCV and MiDaS.
+The [evaluator](evaluator/README.md) keeps its native-resolution preprocessing, tab20 terrain plot and root-relative training paths. Run its documented commands from `evaluator/`. Its [example analysis](https://raw.githubusercontent.com/KhushalVardhanNeeli/khushalvardhanneeli.github.io/main/Portfolio/assets/projects/evaluator-analysis.png) shows the evaluation panels. Both versions use Python, PyTorch, OpenCV and MiDaS.
