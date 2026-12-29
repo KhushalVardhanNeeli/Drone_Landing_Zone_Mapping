@@ -1,6 +1,5 @@
 import os
 import cv2
-from streamlit import image
 import torch
 import numpy as np
 from torch.utils.data import Dataset
