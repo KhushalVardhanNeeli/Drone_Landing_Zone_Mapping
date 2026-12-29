@@ -73,7 +73,7 @@ def run_pipeline(img_path, target_x, target_y):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Drone AI Landing Evaluator")
+    parser = argparse.ArgumentParser(description="Drone Landing Zone Mapping")
     parser.add_argument("img_path", type=str, help="Path to input image")
     parser.add_argument("target_x", type=int, help="Target pixel X coordinate")
     parser.add_argument("target_y", type=int, help="Target pixel Y coordinate")
