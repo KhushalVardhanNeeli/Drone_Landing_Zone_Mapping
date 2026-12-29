@@ -1,16 +1,12 @@
-# Drone landing zone mapping
+# Drone Landing Zone Mapping
 
-Given an overhead photograph and a target pixel, the program searches for a nearby patch that can fit a delivery footprint. It labels the terrain, estimates relative depth, and ranks candidate patches by distance, roughness, and the terrain penalties for the mission. The result is a proposed location drawn on the image.
+Given an aerial photo and a target pixel, where could a drone put down a package? Our model labels the terrain. The [search](src/geometry.py) then checks where the package fits and ranks nearby patches by distance, roughness and terrain.
 
-## Follow one image through the code
-
-1. [main.py](src/main.py) loads the image and models.
-2. [geometry.py](src/geometry.py) searches candidate footprints. [semantic_brain.py](src/semantic_brain.py) interprets the mission settings.
-3. [utils.py](src/utils.py) draws the result and analysis panels.
+When it finds a placement, the program draws the footprint in `output.jpg`. See the [related evaluator’s analysis](https://raw.githubusercontent.com/KhushalVardhanNeeli/khushalvardhanneeli.github.io/main/Portfolio/assets/projects/evaluator-analysis.png) for an example of the terrain and depth panels.
 
 ## Run an evaluation
 
-From the repository root, install the dependencies. Run the Python scripts from `src` so their relative paths resolve.
+Install the dependencies from the repository root. Place your trained checkpoint at `src/best_model.pth` and replace the example image path and coordinates.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -18,14 +14,10 @@ cd src
 python main.py path/to/aerial-image.jpg 400 300
 ```
 
-Replace the image path and coordinates with a pixel in your image. Inference requires `best_model.pth` in the working directory and the MiDaS depth model. For training, extract the TU Graz Semantic Drone Dataset under `semantic_drone_dataset/` at the repository root, then run `python split_data.py` and `python train.py` from `src`. Check the paths in [the split script](src/split_data.py) before starting.
+The project uses PyTorch, OpenCV and MiDaS. The first run may download depth weights. To train the terrain model, extract the TU Graz Semantic Drone Dataset under `semantic_drone_dataset/` at the repository root. From `src/`, run `python split_data.py` followed by `python train.py`.
 
-## Project credits
+## Two versions
 
-BITS Pilani Hyderabad, CS F407 Artificial Intelligence, Assignment II. Team members were Anurag Padhy (lead), Khushal Vardhan Neeli, and Harshit Verma.
+Start with `src/`. It resizes training images and masks to 800 × 600 before model preprocessing and includes slippery terrain in two mission rules. The [earlier evaluator](evaluator/README.md) skips that resize, plots terrain with a different palette and expects its dataset inside `evaluator/`.
 
-## Compare the two versions
-
-Start in `src/` for the mapping implementation. Its dataset loader resizes images and masks to 800 × 600 before model preprocessing. Its renderer uses a terrain palette and writes the chosen footprint to `output.jpg` when a placement is found.
-
-The [evaluator](evaluator/README.md) keeps its native-resolution preprocessing, tab20 terrain plot and root-relative training paths. Run its documented commands from `evaluator/`. Its [example analysis](https://raw.githubusercontent.com/KhushalVardhanNeeli/khushalvardhanneeli.github.io/main/Portfolio/assets/projects/evaluator-analysis.png) shows the evaluation panels. Both versions use Python, PyTorch, OpenCV and MiDaS.
+Built as a team project by Anurag Padhy (lead), Khushal Vardhan Neeli and Harshit Verma.
